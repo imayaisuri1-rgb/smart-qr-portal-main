@@ -1,0 +1,214 @@
+/* Analytics Page Specific Styles */
+
+.page-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 1rem 0;
+    margin-bottom: 0.5rem;
+}
+
+.quick-stats-row {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 1.5rem;
+    margin-bottom: 2rem;
+}
+
+.stat-card {
+    display: flex;
+    align-items: center;
+    gap: 1.25rem;
+    padding: 1.25rem 1.5rem;
+    position: relative;
+    overflow: hidden;
+    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.stat-card::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 2px;
+    height: 100%;
+    background: var(--accent);
+    opacity: 0.5;
+}
+
+.stat-card:hover {
+    transform: translateY(-5px);
+    background: rgba(255, 255, 255, 0.08);
+}
+
+.stat-card .stat-icon {
+    width: 45px;
+    height: 45px;
+    background: rgba(0, 242, 254, 0.1);
+    border-radius: 12px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: var(--accent);
+    font-size: 1.25rem;
+    border: 1px solid rgba(0, 242, 254, 0.2);
+}
+
+.stat-content h3 {
+    font-size: 1.5rem;
+    font-weight: 700;
+    margin-top: 0.25rem;
+}
+
+/* Analytics Grid Layout */
+.analytics-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    grid-gap: 1.5rem;
+    flex: 1;
+    overflow-y: auto;
+    padding-bottom: 2rem;
+}
+
+.chart-panel {
+    display: flex;
+    flex-direction: column;
+    padding: 1.5rem;
+    border: 1px solid rgba(255, 255, 255, 0.05);
+}
+
+.chart-panel:hover {
+    border-color: rgba(0, 242, 254, 0.15);
+}
+
+.chart-panel.wide {
+    grid-column: span 3;
+    min-height: 400px;
+}
+
+.chart-panel.wide-half {
+    grid-column: span 2;
+}
+
+.panel-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 1.5rem;
+}
+
+.panel-header h3 {
+    font-size: 1rem;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    color: var(--text-muted);
+}
+
+.chart-container {
+    flex: 1;
+    position: relative;
+    width: 100%;
+}
+
+.main-chart {
+    height: 320px;
+}
+
+/* Confidence Score special formatting */
+.semi-circle {
+    display: flex;
+    justify-content: center;
+    align-items: flex-end;
+    position: relative;
+    padding-bottom: 1rem;
+}
+
+.confidence-score {
+    position: absolute;
+    bottom: 30px;
+    text-align: center;
+}
+
+.confidence-score h2 {
+    font-size: 3rem;
+    font-weight: 800;
+    background: linear-gradient(135deg, #00f2fe, #4FACFE);
+    -webkit-background-clip: text;
+    background-clip: text;
+    -webkit-text-fill-color: transparent;
+}
+
+.confidence-score h2 span {
+    font-size: 1.25rem;
+}
+
+/* Custom Scrollbar */
+.analytics-grid::-webkit-scrollbar {
+    width: 6px;
+}
+
+.analytics-grid::-webkit-scrollbar-thumb {
+    background: rgba(255, 255, 255, 0.1);
+    border-radius: 10px;
+}
+
+/* Glass Input & Select Styles (Restored) */
+.glass-input {
+    background: rgba(0, 0, 0, 0.2);
+    border: 1px solid var(--panel-border);
+    color: var(--text-main);
+    padding: 0.75rem 1.25rem;
+    border-radius: 8px;
+    outline: none;
+    font-family: inherit;
+    transition: border-color 0.2s;
+}
+
+select.glass-input {
+    appearance: none;
+    padding-right: 2.5rem;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='white'%3E%3Cpath d='M7 10l5 5 5-5z'/%3E%3C/svg%3E");
+    background-repeat: no-repeat;
+    background-position: right 0.7rem top 50%;
+    background-size: 1.2rem auto;
+    cursor: pointer;
+}
+
+select.glass-input option {
+    background: var(--bg-dark);
+    color: white;
+}
+
+/* Responsive Grid Adjustments */
+@media (max-width: 1200px) {
+    .quick-stats-row {
+        grid-template-columns: repeat(2, 1fr);
+    }
+    
+    .analytics-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .chart-panel.wide {
+        grid-column: span 2;
+    }
+
+    .chart-panel.wide-half {
+        grid-column: span 1;
+    }
+}
+
+@media (max-width: 768px) {
+    .quick-stats-row {
+        grid-template-columns: 1fr;
+    }
+
+    .analytics-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .chart-panel.wide,
+    .chart-panel.wide-half {
+        grid-column: span 1;
+    }
+}
