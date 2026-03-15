@@ -1,0 +1,1 @@
+# smart-qr-portal-main
